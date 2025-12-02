@@ -1,0 +1,54 @@
+// Nested rotating squares - creates a hypnotic tunnel effect
+// Each square is slightly rotated and smaller than the previous
+
+// Save center
+MAKE "centerX XCOR
+MAKE "centerY YCOR
+
+MAKE "size "180
+MAKE "shrink "12
+MAKE "rotation "8
+MAKE "min_size "20
+MAKE "color "7
+
+// Draw squares from large to small, rotating each time
+WHILE GT :size :min_size [
+    // Set pen color
+    SETPENCOLOR :color
+    
+    // Calculate half size for positioning
+    MAKE "half / :size "2
+    
+    // Move to top-left corner of square
+    PENUP
+    SETX :centerX
+    SETY :centerY
+    FORWARD :half
+    TURN "270
+    FORWARD :half
+    TURN "90
+    
+    // Draw the square
+    PENDOWN
+    MAKE "sides "0
+    WHILE LT :sides "4 [
+        FORWARD :size
+        TURN "90
+        ADDASSIGN :sides "1
+    ]
+    PENUP
+    
+    // Rotate for next square
+    TURN :rotation
+    
+    // Shrink size
+    MAKE "size - :size :shrink
+    
+    // Cycle colors (1-15, skip 0 which is black)
+    ADDASSIGN :color "1
+    IF GT :color "15 [
+        MAKE "color "1
+    ]
+]
+
+PENUP

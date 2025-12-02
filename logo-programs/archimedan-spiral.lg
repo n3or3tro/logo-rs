@@ -1,0 +1,18 @@
+PENDOWN
+MAKE "DISTANCE "1
+MAKE "COUNTER "300
+MAKE "LIMIT "0
+
+// The WHILE loop runs as long as the result of (LT :LIMIT :COUNTER) is "TRUE".
+// The loop body is contained within the brackets of the WHILE EQ command.
+WHILE LT :LIMIT :COUNTER [
+    FORWARD :DISTANCE
+    TURN "6
+    
+    // Equivalent to: MAKE "DISTANCE :DISTANCE + 0.2
+    MAKE "DISTANCE + :DISTANCE "0.2
+    
+    // Equivalent to: MAKE "COUNTER :COUNTER - 1
+    MAKE "COUNTER - :COUNTER "1
+]
+PENUP
