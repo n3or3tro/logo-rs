@@ -1,0 +1,12 @@
+TO Box "Arg
+   FORWARD "Arg
+   LEFT "Arg
+   BACK "Arg
+   RIGHT "Arg
+END
+
+PENDOWN
+
+MAKE "BOXLINE "30
+
+Box "BOXLINE

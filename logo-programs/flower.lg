@@ -1,0 +1,43 @@
+MAKE "petals "8
+MAKE "current_petal "0
+MAKE "petal_segments "15
+MAKE "petal_size "100
+
+PENDOWN
+
+WHILE LT :current_petal :petals [
+    MAKE "petal_color + "4 * :current_petal "2
+    IF GT :petal_color "15 [
+        MAKE "petal_color - :petal_color "12
+    ]
+    SETPENCOLOR :petal_color
+    
+    MAKE "seg "0
+    
+    WHILE LT :seg :petal_segments [
+        FORWARD / :petal_size :petal_segments
+        TURN "12
+        ADDASSIGN :seg "1
+    ]
+    
+    MAKE "seg "0
+    WHILE LT :seg :petal_segments [
+        FORWARD / :petal_size :petal_segments
+        TURN "12
+        ADDASSIGN "seg "1
+    ]
+    
+    TURN "45
+    
+    ADDASSIGN :current_petal "1
+]
+
+SETPENCOLOR "6
+MAKE "center_seg "0
+WHILE LT :center_seg "36 [
+    FORWARD "2
+    TURN "10
+    ADDASSIGN :center_seg "1
+]
+
+PENUP

@@ -1,0 +1,14 @@
+MAKE "radius "1
+MAKE "step "2
+MAKE "max_radius "200
+
+PENDOWN
+SETPENCOLOR "4
+
+WHILE LT :radius :max_radius [
+    FORWARD / :radius "20
+    TURN "5
+    ADDASSIGN :radius :step
+]
+
+PENUP

@@ -1,0 +1,30 @@
+MAKE "centerX XCOR
+MAKE "centerY YCOR
+
+MAKE "arms "6
+MAKE "current_arm "0
+
+WHILE LT :current_arm :arms [
+    SETPENCOLOR + "1 :current_arm
+    
+    PENUP
+    SETX :centerX
+    SETY :centerY
+    
+    SETHEADING * :current_arm "60
+    
+    MAKE "dist "2
+    MAKE "max_dist "150
+    
+    PENDOWN
+    WHILE LT :dist :max_dist [
+        FORWARD / :dist "15
+        TURN "8
+        ADDASSIGN :dist "1.5
+    ]
+    PENUP
+    
+    ADDASSIGN :current_arm "1
+]
+
+PENUP
